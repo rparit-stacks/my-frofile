@@ -37,7 +37,7 @@ class SkillCreate(SkillBase):
 class SkillUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=50)
     slug: Optional[str] = Field(None, min_length=1, max_length=60)
-    category: Optional[str] = Field(None, regex="^(Language|Framework|Technology|Database|Frontend)$")
+    category: Optional[str] = Field(None, pattern="^(Language|Framework|Technology|Database|Frontend)$")
     iconKey: Optional[str] = Field(None, max_length=30)
     summary: Optional[str] = Field(None, max_length=200)
     highlight: Optional[bool] = None
