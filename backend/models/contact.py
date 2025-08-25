@@ -17,7 +17,7 @@ class ContactMessageCreate(ContactMessageBase):
 
 
 class ContactMessageUpdate(BaseModel):
-    status: Optional[str] = Field(None, regex="^(new|read|replied)$")
+    status: Optional[str] = Field(None, pattern="^(new|read|replied)$")
 
 
 class ContactMessage(ContactMessageBase):
