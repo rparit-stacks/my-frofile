@@ -1,6 +1,7 @@
 from typing import List, Optional
 from bson import ObjectId
 from beanie import PydanticObjectId
+from datetime import datetime
 from models.skill import Skill, SkillCreate, SkillUpdate
 from fastapi import HTTPException
 
