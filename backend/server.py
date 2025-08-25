@@ -125,7 +125,7 @@ async def get_projects(
     featured: Optional[bool] = Query(None, description="Filter by featured status"),
     skill: Optional[str] = Query(None, description="Filter by skill slug"),
     year: Optional[int] = Query(None, description="Filter by year"),
-    sort: str = Query("featured", regex="^(featured|year|name)$", description="Sort order"),
+    sort: str = Query("featured", pattern="^(featured|year|name)$", description="Sort order"),
     limit: Optional[int] = Query(None, ge=1, le=50, description="Limit results"),
     page: Optional[int] = Query(1, ge=1, description="Page number")
 ):
