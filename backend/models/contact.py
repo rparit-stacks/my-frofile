@@ -22,7 +22,7 @@ class ContactMessageUpdate(BaseModel):
 
 class ContactMessage(ContactMessageBase):
     id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
-    status: str = Field(default="new", regex="^(new|read|replied)$")
+    status: str = Field(default="new", pattern="^(new|read|replied)$")
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
