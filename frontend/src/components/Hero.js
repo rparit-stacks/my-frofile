@@ -72,6 +72,53 @@ const Hero = () => {
       <CodeMatrix3D />
       <Abstract3DGrid />
       
+      {/* Floating 3D Geometric Shapes */}
+      <div className="absolute inset-0 pointer-events-none z-5">
+        {[...Array(6)].map((_, index) => (
+          <div
+            key={index}
+            className="absolute animate-float-slow opacity-10"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${index * 2}s`,
+              animationDuration: `${8 + index * 2}s`
+            }}
+          >
+            <div 
+              className="w-16 h-16 border border-accent-primary/20 rotate-45 hover-3d"
+              style={{
+                transform: `perspective(1000px) rotateX(${index * 30}deg) rotateY(${index * 45}deg)`,
+                background: 'linear-gradient(45deg, rgba(218, 255, 1, 0.05), transparent)'
+              }}
+            />
+          </div>
+        ))}
+        
+        {/* Floating Hexagons */}
+        {[...Array(4)].map((_, index) => (
+          <div
+            key={`hex-${index}`}
+            className="absolute animate-float-medium opacity-8"
+            style={{
+              left: `${20 + Math.random() * 60}%`,
+              top: `${20 + Math.random() * 60}%`,
+              animationDelay: `${index * 3}s`,
+              animationDuration: `${10 + index * 3}s`
+            }}
+          >
+            <div 
+              className="w-12 h-12 border border-accent-primary/15"
+              style={{
+                clipPath: 'polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%)',
+                background: 'rgba(218, 255, 1, 0.02)',
+                transform: `perspective(800px) rotateX(${index * 20}deg) rotateZ(${index * 60}deg)`
+              }}
+            />
+          </div>
+        ))}
+      </div>
+      
       {/* Background Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-bg-primary/80 via-transparent to-bg-primary/60 z-10"></div>
       
