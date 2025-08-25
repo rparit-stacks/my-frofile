@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field, EmailStr
 from typing import Optional
 from datetime import datetime
 from bson import ObjectId
-from .skill import PyObjectId
+from beanie import Document
 
 
 class Links(BaseModel):
@@ -36,13 +36,13 @@ class PersonalInfoUpdate(BaseModel):
     links: Optional[Links] = None
 
 
-class PersonalInfo(PersonalInfoBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
+class PersonalInfo(Document, PersonalInfoBase):
     updatedAt: datetime = Field(default_factory=datetime.utcnow)
 
+    class Settings:
+        name = "personal_info"
+
     class Config:
-        allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
         schema_extra = {
             "example": {
