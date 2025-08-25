@@ -31,7 +31,7 @@ class ProjectUpdate(BaseModel):
     summary: Optional[str] = Field(None, min_length=10, max_length=300)
     description: Optional[str] = Field(None, min_length=50)
     year: Optional[int] = Field(None, ge=2020, le=2030)
-    month: Optional[str] = Field(None, regex="^(January|February|March|April|May|June|July|August|September|October|November|December)$")
+    month: Optional[str] = Field(None, pattern="^(January|February|March|April|May|June|July|August|September|October|November|December)$")
     repoUrl: Optional[str] = Field(None, max_length=200)
     demoUrl: Optional[str] = Field(None, max_length=200)
     featured: Optional[bool] = None
