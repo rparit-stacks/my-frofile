@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime
 from bson import ObjectId
+from beanie import Document
 
 
 class PyObjectId(ObjectId):
@@ -44,14 +45,14 @@ class SkillUpdate(BaseModel):
     yearsExperience: Optional[int] = Field(None, ge=0, le=10)
 
 
-class Skill(SkillBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
+class Skill(Document, SkillBase):
     createdAt: datetime = Field(default_factory=datetime.utcnow)
     updatedAt: datetime = Field(default_factory=datetime.utcnow)
 
+    class Settings:
+        name = "skills"
+
     class Config:
-        allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
         schema_extra = {
             "example": {
