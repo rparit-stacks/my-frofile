@@ -23,7 +23,7 @@ class PyObjectId(ObjectId):
 class SkillBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=50)
     slug: str = Field(..., min_length=1, max_length=60)
-    category: str = Field(..., regex="^(Language|Framework|Technology|Database|Frontend)$")
+    category: str = Field(..., pattern="^(Language|Framework|Technology|Database|Frontend)$")
     iconKey: Optional[str] = Field(None, max_length=30)
     summary: Optional[str] = Field(None, max_length=200)
     highlight: bool = Field(default=False)
