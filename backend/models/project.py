@@ -11,7 +11,7 @@ class ProjectBase(BaseModel):
     summary: str = Field(..., min_length=10, max_length=300)
     description: str = Field(..., min_length=50)
     year: int = Field(..., ge=2020, le=2030)
-    month: str = Field(..., regex="^(January|February|March|April|May|June|July|August|September|October|November|December)$")
+    month: str = Field(..., pattern="^(January|February|March|April|May|June|July|August|September|October|November|December)$")
     repoUrl: Optional[str] = Field(None, max_length=200)
     demoUrl: Optional[str] = Field(None, max_length=200)
     featured: bool = Field(default=False)
