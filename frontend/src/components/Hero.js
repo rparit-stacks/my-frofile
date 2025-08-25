@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Code, MapPin, Mail } from 'lucide-react';
 import { personalInfo, rotatingSkills } from '../data/mock';
-import ParticleBackground from './ParticleBackground';
+import Enhanced3DBackground from './Enhanced3DBackground';
+import CodeMatrix3D from './CodeMatrix3D';
+import Abstract3DGrid from './Abstract3DGrid';
 
 const Hero = () => {
   const [currentSkillIndex, setCurrentSkillIndex] = useState(0);
@@ -65,8 +67,10 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* 3D Particle Background */}
-      <ParticleBackground />
+      {/* Enhanced 3D Background Layers */}
+      <Enhanced3DBackground />
+      <CodeMatrix3D />
+      <Abstract3DGrid />
       
       {/* Background Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-bg-primary/80 via-transparent to-bg-primary/60 z-10"></div>
