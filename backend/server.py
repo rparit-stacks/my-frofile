@@ -274,7 +274,7 @@ async def delete_project(project_id: str):
 # Admin Contact Messages
 @api_router.get("/admin/messages", response_model=ContactMessagesResponse, dependencies=[Depends(verify_admin_token)])
 async def get_contact_messages(
-    status: Optional[str] = Query(None, regex="^(new|read|replied)$"),
+    status: Optional[str] = Query(None, pattern="^(new|read|replied)$"),
     limit: Optional[int] = Query(20, ge=1, le=100),
     page: Optional[int] = Query(1, ge=1)
 ):
